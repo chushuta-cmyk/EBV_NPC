@@ -8,9 +8,7 @@ This folder preserves the scripts and saved inputs used to redraw manuscript Fig
 - `redraw_singlecell.py` redraws Figure 8 from saved single-cell coordinates and result tables.
 - `source_data/` contains 30 copied source and derived files, including the pseudotime gene tables, cell-state expression tables, PPI edge and node tables, and figure inputs.
 - `source_data/provenance.json` records the source package and input roles without machine-specific absolute paths.
-- `SINGLE_CELL_NOTEBOOK_AUDIT.md` preserves the earlier notebook and rerun audit.
-- `MANUSCRIPT_CODE_AUDIT.md` maps the current manuscript methods to code and records unresolved gaps.
-- The recovered state-marker, Enrichr, pseudotime, and LIANA calculations are archived in `../single-cell/downstream_v3/` with their saved result tables.
+- `../single-cell/downstream_v3/` contains the downstream state-marker, Enrichr, pseudotime, and LIANA script.
 
 The two original source manifests contained personal absolute paths. They were not copied; their input roles are summarized in `source_data/provenance.json`.
 
@@ -27,4 +25,4 @@ The first command draws Figures 3–7 and 9 by default. The scripts save PDF and
 
 ## Scope
 
-The saved tables support figure reconstruction and review. They do not replace the missing calculation scripts listed in `MANUSCRIPT_CODE_AUDIT.md`, and they do not establish that the manuscript's statistical results were reproduced by the current pipeline.
+The replotting scripts reproduce figure layouts from precomputed tables and do not independently rerun upstream statistical analyses.

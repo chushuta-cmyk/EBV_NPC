@@ -34,15 +34,22 @@ plt.rcParams.update({
 # ==============================================================================
 # Optional precomputed static figure panels (copied if present in inputs/static_figures/)
 # ==============================================================================
-for src_name, dst_name in [
+static_panels = [
     ("figure3_enrichment_n21.png", "Figure4_Enrichment_n21.png"),
     ("figure4_ppi_n21.png", "Figure5_PPI_n21.png"),
     ("supp_fig_s1_n22_audit.png", "SuppFig_S1_Normalization_n22_Audit.png"),
     ("supp_fig_s3_wgcna_n21.png", "SuppFig_S3_WGCNA_n21.png"),
-]:
+]
+copied_static = []
+skipped_static = []
+for src_name, dst_name in static_panels:
     src_p = static_dir / src_name
     if src_p.exists():
         shutil.copy2(src_p, fdir / dst_name)
+        copied_static.append(dst_name)
+    else:
+        print(f"[SKIPPED] Optional static panel not found: inputs/static_figures/{src_name} (target: figures/{dst_name})")
+        skipped_static.append(src_name)
 
 # ==============================================================================
 # Figure 1: Study Design and Analytical Scope
@@ -543,4 +550,8 @@ fig.subplots_adjust(left=0.09, right=0.98, top=0.94, bottom=0.07, hspace=0.36, w
 fig.savefig(fdir / "SuppFig_S5_LOOCV_and_NB_Audit.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
 
-print("All figures generated.")
+dynamic_count = 5
+print(f"Dynamic figures generated: {dynamic_count} (Figure1, Figure2, Figure3, Figure6, SuppFig_S5)")
+print(f"Optional static panels copied: {len(copied_static)}/{len(static_panels)}")
+if skipped_static:
+    print(f"Optional static panels skipped ({len(skipped_static)}): {', '.join(skipped_static)}")
