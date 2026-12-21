@@ -6,7 +6,7 @@ Supplementary analysis code for the manuscript *Exploratory Plasma EBV DNA Strat
 
 - `supplementary_code/` — main analysis and plotting scripts (`01_reanalysis.R`, `02_survival_analysis.R`, `02b_machine_learning.py`, `03_figures.py`).
 - `sequencing/` — auxiliary project scripts (`GSE266679` single-cell processing/downstream scripts and upstream deconvolution/WGCNA/survival helpers).
-- `experiments/` — auxiliary experimental plotting scripts retained for reference.
+- `experiments/` — auxiliary cytokine and proteomics plotting scripts retained for reference (wet-lab qPCR data and scripts are excluded from the public repository and available from the corresponding author upon reasonable request).
 
 ## Required Inputs (`inputs/`) and Reproducibility Scope
 

@@ -26,3 +26,4 @@ output/
 *.log
 sequencing/single-cell/downstream_v3/results/
 sequencing/figure_redraw/source_data/
+experiments/qPCR/
